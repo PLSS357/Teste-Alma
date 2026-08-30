@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#000000" name="theme-color"/>
+<title>Extrator de Virtudes da Alma</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.ico" rel="icon" sizes="16x16 32x32 48x48 64x64"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<video aria-hidden="true" autoplay="" disablepictureinpicture="" id="background" loop="" muted="" playsinline="">
+<source src="background.webm" type="video/webm"/>
+<source src="background.mp4" type="video/mp4"/>
+</video>
+<div class="soul" id="floating-soul"></div>
+<div class="soul-beams" id="beam-main"></div>
+<div class="soul-beams" id="beam-l"></div>
+<div class="soul-beams" id="beam-r"></div>
+<div class="soul-beams" id="beam-b"></div>
+<div id="app">
+<section class="screen" id="intro-screen">
+<p id="goner-intro-text"></p>
+<div id="goner-footer">
+<span class="tiny">pressione Z ou clique para continuar</span>
+<button class="button small ghost" id="skip-intro">PULAR</button>
+</div>
+</section>
+<section class="screen" id="main-screen">
+<div class="box" id="main-screen-box">
+<div class="soul" id="main-screen-soul"></div>
+<h1>EXTRATOR DE VIRTUDES DA ALMA</h1>
+<p class="subtitle ui" id="sub-count"></p>
+<div class="blurb" id="blurb">
+<p>Sete almas humanas. Sete virtudes. Este dispositivo foi criado para revelar qual delas mais combina com você.</p>
+<p>Cada resposta recebe uma pontuação nas sete virtudes ao mesmo tempo. Algumas respostas representam principalmente uma virtude e um pouco de outra; outras também reduzem certas virtudes.</p>
+<p>Não existem respostas certas ou erradas, mas ser honesto sobre as próprias falhas deve produzir resultados mais precisos.</p>
+</div>
+<div id="title-reveal">
+<p id="resume-note" style="display:none"><span class="dialogue-asterisk">*</span><span id="resume-text"></span></p>
+<button class="button" id="start-btn">PROSSEGUIR</button>
+<button class="button" id="load-btn" style="display:none">CONTINUAR</button>
+<button class="button ghost" id="reset-btn" style="display:none">REINICIAR</button>
+<button class="button ghost" id="main-souls-btn" style="display:none">OUTRAS ALMAS</button>
+<details class="method">
+<summary><span class="dialogue-asterisk">*</span>Quer saber mais?</summary>
+<p>Cada pergunta soma ou subtrai pontos da sua pontuação total. Respostas neutras não atribuem pontos; portanto, responder de forma neutra é uma maneira de pular uma pergunta.</p>
+<p>Ao final, sua pontuação é calculada para cada virtude. <strong>50% representa neutralidade em relação à virtude.</strong> Porcentagens acima ou abaixo disso indicam o quanto você se identifica ou se afasta de cada virtude.</p>
+<p>Este teste é apenas uma interpretação. Considere os resultados como uma forma de reflexão, não como uma verdade absoluta sobre você.</p>
+<p>Suas respostas não são enviadas nem armazenadas em nenhum servidor. Tudo o que você faz fica salvo localmente no seu dispositivo.</p>
+</details>
+</div>
+</div>
+</section>
+<section class="screen" id="quiz-screen">
+<div id="hud">
+<span class="label" id="hud-count">01 / 40</span>
+<div id="completion-bar-track"><span id="completion-bar-fill"></span></div>
+</div>
+<div class="box" id="dialogue-box">
+<div id="questions-text"><span class="dialogue-asterisk" id="question-asterisk" style="visibility:hidden">*</span><span id="questions-type"></span></div>
+</div>
+<div class="box" id="answers-box">
+<div id="options"><div class="soul" id="soul-selector"></div></div>
+</div>
+<div id="question-footer">
+<button class="button small ghost" id="back-button">VOLTAR</button>
+<span class="controls-hint" id="controls-hint">CIMA / BAIXO movem  ·  Z ou ENTER confirma  ·  X volta</span>
+<button class="button small" id="next-button">PRÓXIMA</button>
+</div>
+</section>
+<section class="screen" id="result-screen">
+<div class="box tinted" id="res-box">
+<div id="results-header">
+<div class="soul" id="results-soul"></div>
+<div class="results-trait" id="results-trait"></div>
+<div class="results-color" id="results-color"></div>
+<p class="results-tag" id="results-tag"></p>
+<p class="results-conf"><span class="dialogue-asterisk">*</span><span id="results-conf"></span></p>
+</div>
+<div class="sections" id="sections-spread">
+<span hidden="" id="room-between-token"></span>
+<h3>SUA DISTRIBUIÇÃO COMPLETA</h3>
+<div id="bars"></div>
+<p style="color:#7a7a7a; font-size:23px; margin-top:18px;">50% é neutro. Acima disso, você se inclinou para essa virtude; abaixo, afastou-se dela.</p>
+</div>
+<div class="sections"><h3 id="h-what"></h3><div id="res-what"></div></div>
+<div class="sections"><h3>A SOMBRA DA PRÓPRIA ALMA</h3><div id="res-shadow"></div></div>
+<div class="sections"><h3 id="h-confuse"></h3><div id="res-confuse"></div></div>
+<div class="sections"><h3>SUA VIRTUDE SECUNDÁRIA</h3><div id="res-second"></div></div>
+<div class="sections" style="text-align:center;">
+<button class="button small" id="share-button">COMPARTILHAR RESULTADO</button>
+<button class="button small" id="review-btn">VER MINHAS RESPOSTAS</button>
+<button class="button small" id="souls-button">OUTRAS ALMAS</button>
+<button class="button small ghost" id="retake-btn">REFAZER</button>
+</div>
+</div>
+<p class="footer">Este é um teste não oficial feito por fãs.</p>
+</section>
+<section class="screen" id="special-screen">
+<div class="box tinted" id="special-box">
+<div id="results-header">
+<div class="soul" id="monster-soul"></div>
+<div class="results-trait" id="special-trait">N U L O</div>
+<div class="results-color" id="special-color">SEM ALMA  ·  #??????</div>
+<p class="results-tag" id="special-tag">Sem nada que seja meu, simplesmente esperarei para servir de receptáculo para algo maior.</p>
+<p class="results-conf"><span class="dialogue-asterisk">*</span><span id="special-conf">Não há nada para medir. Um receptáculo sem alma é apenas uma gaiola feita de partes humanas.</span></p>
+</div>
+<div class="sections">
+<h3>SUA DISTRIBUIÇÃO COMPLETA</h3>
+<div id="special-bars"></div>
+<p id="special-note" style="color:#7a7a7a; font-size:23px; margin-top:18px;"></p>
+</div>
+<div class="special-text" id="special-switch">
+<div class="sections"><h3>AQUELE QUE ESTÁ DIVIDIDO.</h3>
+<p>O dispositivo não conseguiu entender se você é <span class="sw" data-form="name" data-soul="DET" style="color:#42fcff">Determinação</span> ou <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span>; por isso, decidiu que você é um console portátil.</p>
+</div>
+</div>
+<div class="special-text" id="special-disagree">
+<div class="sections"><h3>AQUELE QUE NÃO QUER NADA.</h3>
+<p>Você discordou de todas as escolhas oferecidas pelo dispositivo. Escolheu permanecer sem nenhuma virtude.</p>
+</div>
+</div>
+<div class="special-text" id="special-neutral">
+<div class="sections"><h3>AQUELE QUE NÃO CONSEGUE ESCOLHER NADA.</h3>
+<p>Você escolheu não escolher nada e negou ao dispositivo o próprio propósito.</p>
+</div>
+</div>
+<div class="special-text" id="special-agree">
+<div class="sections"><h3>AQUELE QUE QUER TUDO.</h3>
+<p>Você quis tomar tudo e, em troca, não recebeu nada.</p>
+</div>
+</div>
+<div class="sections" style="text-align:center;">
+<button class="button small ghost" id="special-reset-button">REFAZER</button>
+</div>
+</div>
+<p class="footer">Este é um teste não oficial feito por fãs.</p>
+</section>
+<section class="screen" id="review-screen">
+<div class="box">
+<h3 class="ui" style="font-size:30px; margin-bottom:24px;">SUAS RESPOSTAS</h3>
+<div id="review-list" style="font-size:26px;"></div>
+<div style="text-align:center; margin-top:33px;">
+<button class="button small" id="review-back">VOLTAR AO RESULTADO</button>
+</div>
+</div>
+</section>
+<section class="screen" id="souls-screen">
+<div id="souls-head">
+<h1>OUTRAS ALMAS</h1>
+<p id="souls-hint"></p>
+</div>
+<div id="soul-picker"></div>
+<div id="souls-body">
+
+<article class="soul-entry" data-code="DET" data-confuse="PER" data-hex="#ff0000" data-label="VERMELHA" data-name="DETERMINAÇÃO">
+<div class="box tinted" style="border-color:#ff0000; --accent:#ff2828">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#ff0000; filter:drop-shadow(0 0 12px #ff0000)"></div>
+<div class="results-trait" style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></div>
+<div class="results-color">ALMA VERMELHA  ·  #FF0000</div>
+<p class="results-tag s-tag" data-plain="Não importa quantas vezes eu caí, eu sempre me levantei.">Não importa quantas vezes eu caí, eu sempre me levantei.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="DET" style="color:#ff2828">determinação</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span> não significa necessariamente otimismo ou esperança, pois essas ideias pressupõem esperar que as coisas deem certo. <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span> não exige isso. É a parte de uma pessoa que a impulsiona a continuar, mesmo quando tudo parece não levar a lugar algum.</p>
+<p>Ela aparece como um tipo específico de inquietação. É difícil convencer você a desistir de algo. Você tem uma noção de como uma história deveria terminar e uma dificuldade quase física de aceitar versões em que ela não termina desse jeito. As pessoas ao seu redor provavelmente já descreveram você como alguém intenso ou que “não larga o osso”, tanto como elogio quanto como aviso.</p>
+<p>De qualquer forma, você é uma força motriz quando decide colocar algo na cabeça. Ter foco em objetivos e não querer abrir mão da própria visão é admirável, mas provavelmente vale aprender a manter esse impulso sob controle.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span> não sabe quando desistir. Ela continua idealizando seus objetivos e desejos sem considerar se eles ainda são alcançáveis.</p>
+<p>A indiferença aos meios necessários para alcançar esses objetivos pode fazer uma pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span>, quando está em desequilíbrio, machucar a si mesma e/ou quem ama na tentativa de tornar o impossível possível.</p>
+<p>Quando finalmente desiste de algo, o acontecimento pode ser catastrófico e lançar a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> em uma espiral negativa até que encontre outra coisa para perseguir.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="PER" style="color:#d535d9">perseverança</span></h3>
+<div class="s-confuse">
+<p><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> e <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> são frequentemente confundidas, mas a diferença está na direção para a qual a energia aponta.<br/><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> rejeita todos os finais exceto aquele que escolheu; <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> procura caminhos diferentes para alcançar ao menos um dos resultados que desejava.</p>
+<p>Isso não significa, claro, que uma não possa aprender com a outra. Por se parecerem tanto no comportamento, a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> e a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> costumam se achar fascinantes: a primeira admira a resistência e a capacidade de planejamento da segunda, enquanto a segunda admira o desejo de sucesso da pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span>.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#ff0000; --accent:#ff2828; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="BRV">
+<h4 style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></h4>
+<p>Por causa do impulso de <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> para tomar a dianteira, a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> que a possui como virtude secundária costuma mergulhar de cabeça em tudo o que a empolga: seja uma série de TV ou um interesse recém-descoberto por crochê, investirá tempo e esforço imediatamente — provavelmente esquecendo compromissos importantes no processo.</p>
+<p>Independentemente do que exatamente queira, é uma força difícil de enfrentar e ainda mais difícil de controlar.</p>
+</div>
+<div class="pair-row s-pair" data-with="JUS">
+<h4 style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></h4>
+<p>Por causa do desejo de <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span> por equidade, a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> que a possui como virtude secundária costuma ser guiada por essa balança. Se considerar algo injusto, por menor que seja, fará tudo o que estiver ao seu alcance para corrigir aquilo.</p>
+<p>Como as duas virtudes são difíceis de dissuadir, essa busca por consertar as coisas também pode acabar tornando a situação ainda mais complicada.</p>
+</div>
+<div class="pair-row s-pair" data-with="KND">
+<h4 style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></h4>
+<p>Por causa do desejo de <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> de ajudar os outros, a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> que a possui como virtude secundária costuma transformar em missão pessoal estar presente para quem precisar — especialmente quando se trata de alguém de quem gosta.</p>
+<p>Embora isso seja admirável, também pode se tornar peso demais para uma só pessoa, principalmente se a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> tiver dificuldade em aceitar que nem todo mundo pode ser salvo, por mais que ela queira.</p>
+</div>
+<div class="pair-row s-pair" data-with="PAT">
+<h4 style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></h4>
+<p>Graças à disposição de <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> para esperar o momento certo antes de agir, a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> que a possui como virtude secundária costuma ser sonhadora: sabe o que quer e simplesmente aguarda a oportunidade aparecer. Enquanto isso, passa muito tempo dentro da própria cabeça pensando em seus desejos.</p>
+<p>Ainda assim, existe excesso de devaneio. Uma pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> que se esqueça disso pode acabar esperando que seus desejos venham até ela sozinhos, sem colocar o próprio esforço no caminho.</p>
+</div>
+<div class="pair-row s-pair" data-with="INT">
+<h4 style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></h4>
+<p>A pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> com <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span> como virtude secundária costuma ter descoberto quem queria se tornar e nunca ter parado de perseguir esse ideal. Ela imagina a melhor versão de si mesma e se recusa a abandonar o caminho que leva até lá, evitando atalhos.</p>
+<p>Claro, uma vontade tão forte também tem fraquezas. A pessoa pode acabar confundindo sucesso — muitas vezes financeiro — ou popularidade com ser a melhor versão de si mesma, entrando em padrões difíceis de romper.</p>
+</div>
+<div class="pair-row s-pair" data-with="PER">
+<h4 style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></h4>
+<p>A dupla de ouro: <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> e <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span>. Estrategistas por natureza, essas pessoas formam uma força quase imparável. Quando decidem alcançar alguma coisa, é muito difícil impedi-las.<br/>Elas costumam escolher cedo seus caminhos e carreiras, recusando-se a abandonar o sonho que escolheram ou a aceitar qualquer outra coisa.</p>
+<p>Infelizmente, isso também tem fraquezas. Se já é difícil mudar a opinião de uma pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span>, ter <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> como virtude secundária pode transformar facilmente uma força imparável em um objeto imóvel.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">apontada para algo específico. Existe algo que você quer, e você organiza todo o resto ao redor disso.</p>
+</article>
+<article class="soul-entry" data-code="BRV" data-confuse="DET" data-hex="#fca600" data-label="LARANJA" data-name="BRAVURA">
+<div class="box tinted" style="border-color:#fca600; --accent:#fca600">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#fca600; filter:drop-shadow(0 0 12px #fca600)"></div>
+<div class="results-trait" style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></div>
+<div class="results-color">ALMA LARANJA  ·  #FCA600</div>
+<p class="results-tag s-tag" data-plain="Mesmo com as pernas tremendo, eu me recusei a recuar.">Mesmo com as pernas tremendo, eu me recusei a recuar.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="BRV" style="color:#fca600">bravura</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">Bravura</span> não é a ausência de medo; é o impulso de continuar avançando apesar dele. Onde outras pessoas desistiriam diante de um desafio aparentemente impossível, ela brilha ao tomar a dianteira.</p>
+<p>Costuma aparecer como vontade de ser a primeira pessoa a falar, a escolher e a correr atrás do que deseja.<br/>Pessoas corajosas frequentemente fazem as engrenagens do tempo girarem: preferem se machucar a ficar paradas apenas para evitar a dor.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p>Se não for bem regulada, <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">Bravura</span> pode se transformar em imprudência. A pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> nunca deve deixar de sentir medo e incerteza, porque são justamente essas sensações que impedem que ela machuque a si mesma e quem está ao redor.</p>
+<p>Infelizmente, também é a virtude mais fácil de provocar pelo orgulho. Diga a uma pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> que ela está com medo e ela pode fazer quase qualquer coisa para provar o contrário, o que a torna uma das virtudes mais fáceis de direcionar.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="DET" style="color:#ff2828">determinação</span></h3>
+<div class="s-confuse">
+<p>Enquanto <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> mede em anos o esforço necessário para alcançar seus objetivos, <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> nem se preocupa em medir primeiro.<br/><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">Bravura</span> dá o primeiro passo em direção ao objetivo e descobre o resto no caminho. <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span> define o objetivo em detalhes e só então dá o primeiro passo.</p>
+<p>Isso faz de <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> e <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> uma dupla muito forte de virtudes principal e secundária. Enquanto <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">Bravura</span> pode fazer <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span> se mover, <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">Determinação</span> pode ensinar <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">Bravura</span> pelo que exatamente vale a pena lutar.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#fca600; --accent:#fca600; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="DET">
+<h4 style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></h4>
+<p>Graças à capacidade de <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> de visualizar o objetivo, a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> que a possui como virtude secundária costuma mergulhar de cabeça em tudo o que a empolga: seja uma série de TV ou um interesse recém-descoberto por crochê, investirá tempo e esforço imediatamente — provavelmente esquecendo compromissos importantes no processo.</p>
+<p>Independentemente do que exatamente queira, é uma força difícil de enfrentar e quase impossível de controlar — para o bem ou para o mal.</p>
+</div>
+<div class="pair-row s-pair" data-with="JUS">
+<h4 style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></h4>
+<p>Impulsionada pelo desejo de <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span> por equidade, a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> que a possui como virtude secundária frequentemente se mete em assuntos que nem deveriam envolvê-la antes mesmo de decidir o que pretende fazer.</p>
+<p>Embora uma bússola moral tão forte seja admirável, ela também pode tornar a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> mais propensa à raiva ou arrastá-la diretamente para situações perigosas.</p>
+</div>
+<div class="pair-row s-pair" data-with="KND">
+<h4 style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></h4>
+<p>Por causa do desejo de <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> de ajudar os outros, a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> que a possui como virtude secundária costuma fazer questão de mostrar às pessoas de quem gosta o quanto quer ajudar — tenham elas pedido ou não.</p>
+<p>Essas pessoas intervêm imediatamente para dividir o peso da tristeza ou procurar uma solução, às vezes antes mesmo de saber se existe algo que realmente possam fazer.</p>
+</div>
+<div class="pair-row s-pair" data-with="PAT">
+<h4 style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></h4>
+<p>O equilíbrio entre opostos: <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> e <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span>. Enquanto a sombra de <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> pode levar à imprudência e à impulsividade, a pessoa <span class="sw" data-form="custom" data-orig="CORAJOSA" data-soul="BRV" style="color:#fca600">CORAJOSA</span> consegue se controlar o bastante para evitar fazer algo de que se arrependa depois.</p>
+<p>Por outro lado, a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> pode parecer instável ou difícil de entender. De modo geral, essa combinação não é simples de compreender de fora.</p>
+</div>
+<div class="pair-row s-pair" data-with="INT">
+<h4 style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></h4>
+<p>Tão firmemente ancorada em seus princípios, a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> com <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span> como virtude secundária fará de tudo para provar quem é: chamá-la de desonesta ou duvidar de seus sentimentos é praticamente pedir para despertar sua raiva.</p>
+<p>Essa bússola interna também pode ajudar a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> a direcionar seus esforços para algo que realmente valha a pena defender.</p>
+</div>
+<div class="pair-row s-pair" data-with="PER">
+<h4 style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></h4>
+<p>A pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> com <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> como virtude secundária é do tipo que começa alguma coisa e vai até o fim.<br/>Por mais difícil que o caminho fique, <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> ajuda a continuar quando <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> sozinha não bastaria, enquanto <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> ajuda a se mover quando até a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> estaria com medo demais.</p>
+<p>Como em qualquer coisa, convicção em excesso pode levar a pessoa <span class="sw" data-form="custom" data-orig="corajosa" data-soul="BRV" style="color:#fca600">corajosa</span> a situações difíceis, inclusive algumas em que enfrentar o medo só faria o problema ficar ainda pior.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">com um pavio curto entre pensar e agir. Quando você e outra pessoa da sua virtude quiserem a mesma coisa, provavelmente será você quem dará o primeiro passo.</p>
+</article>
+<article class="soul-entry" data-code="JUS" data-confuse="INT" data-hex="#ffff00" data-label="AMARELA" data-name="JUSTIÇA">
+<div class="box tinted" style="border-color:#ffff00; --accent:#ffff00">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#ffff00; filter:drop-shadow(0 0 12px #ffff00)"></div>
+<div class="results-trait" style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></div>
+<div class="results-color">ALMA AMARELA  ·  #FFFF00</div>
+<p class="results-tag s-tag" data-plain="Apesar de toda a crueldade que suportei, nunca deixei que ela me corrompesse.">Apesar de toda a crueldade que suportei, nunca deixei que ela me corrompesse.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="JUS" style="color:#ffff00">justiça</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> é o ideal de que a equidade deve vir primeiro: todos são iguais, e ninguém deveria ser “mais igual” que os demais. Ofensas contra você mesmo às vezes podem ser deixadas para trás; contra quem não tinha como se defender, quase nunca.</p>
+<p>Isso faz de você o tipo de pessoa que traz uma injustiça à luz custe o que custar, muitas vezes pagando o preço pessoalmente. Mesmo diante das consequências, é raro que uma pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> se arrependa de ter feito o que acreditava ser certo.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> é cega, e é fácil apontar suas armas para o alvo errado. Quando está em desequilíbrio, <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> pode transformar a necessidade de estar certa em prioridade absoluta e dificultar a distinção entre equidade e vingança.</p>
+<p>Por ter dificuldade em confiar no julgamento de outra pessoa acima do próprio, alguém assim pode ficar preso demais às próprias convicções ou até se tornar vingativo.<br/>Muita dor já foi causada por pessoas que prefeririam morrer a admitir que estavam erradas.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="INT" style="color:#2878ff">integridade</span></h3>
+<div class="s-confuse">
+<p><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> e <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> têm muito em comum: ambas possuem uma forte bússola moral, são difíceis de dissuadir e constroem estruturas de regras.<br/>A principal diferença é para quem essas regras apontam: <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> as aplica primeiro a si mesma, com pouca preocupação em impor isso aos outros; <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> exige que todos sigam os mesmos padrões.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#ffff00; --accent:#ffff00; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="DET">
+<h4 style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></h4>
+<p>Por causa da capacidade de <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> de visualizar o objetivo, a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> que a possui como virtude secundária costuma ser guiada por um sonho de equidade. Se considerar algo injusto, por menor que seja, fará tudo o que estiver ao seu alcance para corrigir aquilo.</p>
+<p>Como as duas virtudes são difíceis de dissuadir, essa busca por consertar as coisas também pode acabar tornando a situação ainda mais complicada.</p>
+</div>
+<div class="pair-row s-pair" data-with="BRV">
+<h4 style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></h4>
+<p>Impulsionada pela vontade de <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> de dar o primeiro passo, a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> que a possui como virtude secundária frequentemente intervém em assuntos que nem deveriam envolvê-la antes de decidir exatamente o que pretende fazer.</p>
+<p>Embora uma bússola moral tão forte seja admirável, ela também pode tornar a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> propensa à raiva ou arrastá-la diretamente para situações perigosas.</p>
+</div>
+<div class="pair-row s-pair" data-with="KND">
+<h4 style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></h4>
+<p>Uma dupla muito forte: <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span> e <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> se preocupam com problemas voltados para fora. Se alguém precisar de ajuda, a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> dificilmente deixará essa pessoa se virar sozinha.</p>
+<p>Por outro lado, ela também não estará muito disposta a negociar a forma de resolver as coisas — algo que, dependendo das circunstâncias, pode ser uma bênção ou uma maldição.</p>
+</div>
+<div class="pair-row s-pair" data-with="PAT">
+<h4 style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></h4>
+<p>Graças à disposição de <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> para esperar o momento perfeito antes de agir, a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> consegue descobrir a melhor maneira de corrigir uma injustiça, não importa quanto tempo leve ou quão difícil seja.</p>
+<p>Naturalmente, a capacidade de esperar também pode torná-la propensa a explosões depois de passar tempo demais guardando algo que considerou injusto.</p>
+</div>
+<div class="pair-row s-pair" data-with="INT">
+<h4 style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></h4>
+<p>A dupla de ouro: <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span> e <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span>. A primeira constrói estruturas e regras para dentro; a segunda, para fora. A pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> possui um código moral forte e grande necessidade de garantir que esse código seja respeitado por si mesma e pelos outros, independentemente da situação.</p>
+<p>Essas pessoas são honestas, diretas e prontas para fazer o que consideram certo. Infelizmente, tudo tem um preço: as duas virtudes têm tanta força de vontade que podem se tornar rígidas demais e até incapazes de admitir um erro.</p>
+</div>
+<div class="pair-row s-pair" data-with="PER">
+<h4 style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></h4>
+<p>Graças à capacidade de <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> de continuar mesmo diante das dificuldades, a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> fará questão de ver uma injustiça corrigida, não importa quanto tempo isso leve: é obstinada e difícil de fazer desistir.</p>
+<p>Claro, isso tem um preço: a pessoa <span class="sw" data-form="custom" data-orig="justa" data-soul="JUS" style="color:#ffff00">justa</span> pode se tornar vingativa com facilidade e guardar rancor quando sente que sua bússola moral foi desrespeitada.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">que não está disposta a ceder. O que você aceita tolerar é moldado pelo que já viu ficar sem resposta.</p>
+</article>
+<article class="soul-entry" data-code="KND" data-confuse="PAT" data-hex="#00c000" data-label="VERDE" data-name="BONDADE">
+<div class="box tinted" style="border-color:#00c000; --accent:#00c000">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#00c000; filter:drop-shadow(0 0 12px #00c000)"></div>
+<div class="results-trait" style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></div>
+<div class="results-color">ALMA VERDE  ·  #00C000</div>
+<p class="results-tag s-tag" data-plain="Não importa quantas vezes eu me machuquei, nunca deixei que isso me tornasse cruel.">Não importa quantas vezes eu me machuquei, nunca deixei que isso me tornasse cruel.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="KND" style="color:#00c000">bondade</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span> não é simplesmente ser agradável. Ser agradável pode ser fácil e barato, especialmente quando serve para evitar dizer o que alguém realmente precisa ouvir. <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span> muitas vezes é inconveniente e pode até doer no começo, mas busca o melhor resultado possível para quem não conseguiria se ajudar sozinho.</p>
+<p>Você provavelmente é a pessoa para quem os outros contam as coisas. Muitas vezes percebe o desconforto alheio e sente quase por instinto vontade de descobrir como melhorar a situação.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span> protege todo mundo, menos a pessoa que a carrega, e ainda chama isso de virtude. A pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> que não estabelece limites saudáveis frequentemente acaba se esgotando pelo bem de alguém — mesmo quando esse alguém talvez nem mereça tanto.</p>
+<p>Ela também pode esconder coisas. <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span> é um lugar confortável para colocar a fuga: uma pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> em desequilíbrio costuma ignorar as próprias necessidades e aceitar a dor de todo mundo, como se o martírio fosse algo a desejar.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="PAT" style="color:#42fcff">paciência</span></h3>
+<div class="s-confuse">
+<p><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">Paciência</span> e <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span> têm algumas coisas em comum: ambas confiam que o tempo pode melhorar as situações, mas a primeira se preocupa com o tempo e com a forma como ele é usado, enquanto a segunda se preocupa em aliviar e prevenir a dor.</p>
+<p>A pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> costuma permanecer perto de quem talvez precise de ajuda, mas espera que o outro dê o primeiro passo; a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> simplesmente oferece ajuda por conta própria.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#00c000; --accent:#00c000; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="DET">
+<h4 style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></h4>
+<p>Por causa da capacidade de <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> de visualizar o objetivo, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> que a possui como virtude secundária costuma transformar em missão pessoal estar presente para quem precisar — especialmente quando se trata de alguém de quem gosta.</p>
+<p>Embora isso seja admirável, também pode se tornar peso demais para uma só pessoa, principalmente se a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> tiver dificuldade em aceitar que nem todo mundo pode ser salvo, por mais que ela queira.</p>
+</div>
+<div class="pair-row s-pair" data-with="BRV">
+<h4 style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></h4>
+<p>Impulsionada pela vontade de <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> de dar o primeiro passo, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> que a possui como virtude secundária costuma fazer questão de mostrar às pessoas de quem gosta o quanto quer ajudar — tenham elas pedido ou não.</p>
+<p>Essas pessoas intervêm imediatamente para dividir o peso da tristeza ou procurar uma solução, às vezes antes mesmo de saber se existe algo que realmente possam fazer.</p>
+</div>
+<div class="pair-row s-pair" data-with="JUS">
+<h4 style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></h4>
+<p>Uma dupla muito forte: <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> e <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span> se preocupam com problemas voltados para fora. Se alguém precisar de ajuda, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> dificilmente deixará essa pessoa se virar sozinha.</p>
+<p>Por outro lado, ela também não estará muito disposta a negociar a forma de resolver as coisas — algo que, dependendo das circunstâncias, pode ser uma bênção ou uma maldição.</p>
+</div>
+<div class="pair-row s-pair" data-with="PAT">
+<h4 style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></h4>
+<p>A dupla de ouro: <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> e <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span>. Conseguir esperar o tempo necessário para que alguém peça ajuda, sem forçá-la, é uma qualidade raríssima; combinada ao desejo firme de <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> de ajudar quem precisa, isso faz da pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> aquela amiga a quem todos recorrem quando precisam.</p>
+<p>Infelizmente, tudo tem um preço: por ser calma quase demais, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> pode parecer fácil de pressionar e acabar sendo usada pelos outros — perceba ela isso ou não.</p>
+</div>
+<div class="pair-row s-pair" data-with="INT">
+<h4 style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></h4>
+<p>Graças aos princípios fortes e ao conjunto interno de regras de <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span>, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> está sempre pronta para ajudar, mas consegue direcionar esse impulso a causas em que acredita especialmente. É comum que pessoas assim lutem por causas sociais e se preocupem com o que é bom para a sociedade, não apenas para indivíduos.</p>
+<p>Por outro lado, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> pode se orgulhar demais da própria <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span>, a ponto de se sentir superior às pessoas que ajuda ou de contar boas ações para cobrá-las depois quando for conveniente.</p>
+</div>
+<div class="pair-row s-pair" data-with="PER">
+<h4 style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></h4>
+<p>Graças à capacidade de <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> de continuar mesmo diante das dificuldades, a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> fará questão de concluir qualquer tarefa assumida pelo bem de outra pessoa.</p>
+<p>Embora isso possa ser admirável, a tendência de fazer tudo pelos outros mais do que por si mesma pode prejudicar a pessoa <span class="sw" data-form="custom" data-orig="bondosa" data-soul="KND" style="color:#00c000">bondosa</span> no longo prazo.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">apontada para fora. Quando você observa bem, grande parte do que faz acaba sendo por alguém que não é você.</p>
+</article>
+<article class="soul-entry" data-code="PAT" data-confuse="PER" data-hex="#42fcff" data-label="AZUL-CLARA" data-name="PACIÊNCIA">
+<div class="box tinted" style="border-color:#42fcff; --accent:#42fcff">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#42fcff; filter:drop-shadow(0 0 12px #42fcff)"></div>
+<div class="results-trait" style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></div>
+<div class="results-color">ALMA AZUL-CLARA  ·  #42FCFF</div>
+<p class="results-tag s-tag" data-plain="Mesmo em meio ao caos da vida, nunca deixei a ira guiar meu próximo passo.">Mesmo em meio ao caos da vida, nunca deixei a ira guiar meu próximo passo.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="PAT" style="color:#42fcff">paciência</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">Paciência</span> é uma virtude muito mais rara do que parece, porque grande parte do que recebe esse nome é apenas lentidão ou fuga. <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">Paciência</span> é a escolha ativa de não forçar algo a acontecer antes da hora e de tentar compreender aquilo que causa dor, em vez de deixar o instinto reagir imediatamente.</p>
+<p>Ela dá a você uma tolerância incomum para situações sem solução imediata. Enquanto outras pessoas precisam saber tudo na hora, obter respostas o quanto antes ou falar e agir no calor do momento, você consegue manter uma questão em aberto por bastante tempo sem ser consumido por ela, pensando cuidadosamente em como resolver o problema.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">Paciência</span> pode se transformar facilmente em imobilidade. Se a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> não encontra a resposta que procura ou precisa decidir antes de se sentir pronta, pode concluir que é melhor não decidir nada e fugir da situação em vez de enfrentá-la.</p>
+<p>Isso também pode ter um custo para outras pessoas. “Vamos esperar para ver” é uma posição razoável quando não é você quem está sendo ferido nesse meio-tempo, e <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">Paciência</span> pode demorar a perceber quando problemas que não a atingem diretamente estão machucando outra pessoa — especialmente quando alguém precisa de encerramento.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="PER" style="color:#d535d9">perseverança</span></h3>
+<div class="s-confuse">
+<p>As duas virtudes lidam com dificuldades por quanto tempo for necessário, mas, enquanto <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">Perseverança</span> continua avançando mesmo nas circunstâncias mais difíceis, <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">Paciência</span> aceita parar até que as circunstâncias mudem.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#42fcff; --accent:#42fcff; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="DET">
+<h4 style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></h4>
+<p>Por causa da capacidade de <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> de visualizar o objetivo, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> que a possui como virtude secundária costuma ser sonhadora: sabe o que quer e simplesmente aguarda a oportunidade aparecer. Enquanto isso, passa muito tempo dentro da própria cabeça pensando em seus desejos.</p>
+<p>Ainda assim, existe excesso de devaneio. Uma pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> que se esqueça disso pode acabar esperando que seus desejos venham até ela sozinhos, sem colocar o próprio esforço no caminho.</p>
+</div>
+<div class="pair-row s-pair" data-with="BRV">
+<h4 style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></h4>
+<p>O equilíbrio entre opostos: <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> e <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span>. Enquanto a sombra de <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> pode levar à inação e ao conformismo, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> encontra força para se mover quando ficar parada passa a ser algo de que poderia se arrepender.</p>
+<p>Por outro lado, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> pode parecer instável ou difícil de entender. De modo geral, essa combinação não é simples de compreender de fora.</p>
+</div>
+<div class="pair-row s-pair" data-with="JUS">
+<h4 style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></h4>
+<p>Graças à bússola moral firme de <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span>, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> consegue descobrir a melhor maneira de corrigir uma injustiça, não importa quanto tempo leve ou quão difícil seja.</p>
+<p>Naturalmente, a capacidade de esperar também pode torná-la propensa a explosões depois de passar tempo demais guardando algo que considerou injusto.</p>
+</div>
+<div class="pair-row s-pair" data-with="KND">
+<h4 style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></h4>
+<p>A dupla de ouro: <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> e <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span>. Conseguir esperar o tempo necessário para que alguém peça ajuda, sem forçá-la, é uma qualidade raríssima; combinada ao desejo firme de <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> de ajudar quem precisa, isso faz da pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> aquela amiga a quem todos recorrem quando precisam.</p>
+<p>Infelizmente, tudo tem um preço: por ser calma quase demais, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> pode parecer fácil de pressionar e acabar sendo usada pelos outros — perceba ela isso ou não.</p>
+</div>
+<div class="pair-row s-pair" data-with="INT">
+<h4 style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></h4>
+<p>Graças à âncora formada pelo conjunto de regras pessoais de <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span>, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> consegue passar muito tempo pensando em quem quer se tornar e em como chegar lá, planejando o próximo passo sem trair os próprios ideais e procurando o melhor caminho.<br/>Ela permanece fiel a si mesma, calma e honesta — qualidades que nem sempre são fáceis de encontrar.</p>
+<p>Pelos mesmos motivos, a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> pode acabar estagnada diante de escolhas que desafiem sua moral de uma forma que não consiga aceitar ou, pior, caso perca de vista quem é ao longo do caminho.</p>
+</div>
+<div class="pair-row s-pair" data-with="PER">
+<h4 style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></h4>
+<p>Uma dupla muito forte: <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> e <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> caminham juntas quando o assunto é não ceder. A pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> é excelente em planejamento: sabe esperar a oportunidade surgir antes de agir, mas nunca para completamente.</p>
+<p>Por outro lado, essa combinação pode tornar a pessoa <span class="sw" data-form="custom" data-orig="paciente" data-soul="PAT" style="color:#42fcff">paciente</span> perfeccionista, fazendo com que leve tempo demais para cumprir as coisas segundo os próprios padrões de qualidade e dê pouca atenção a prazos.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">que sabe esperar. Você consegue aguardar até ter certeza de que a hora está certa, montando um plano enquanto isso.</p>
+</article>
+<article class="soul-entry" data-code="INT" data-confuse="JUS" data-hex="#003cff" data-label="AZUL" data-name="INTEGRIDADE">
+<div class="box tinted" style="border-color:#003cff; --accent:#2878ff">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#003cff; filter:drop-shadow(0 0 12px #003cff)"></div>
+<div class="results-trait" style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></div>
+<div class="results-color">ALMA AZUL  ·  #003CFF</div>
+<p class="results-tag s-tag" data-plain="Apesar da pressão para mudar, permaneci fiel a mim mesmo.">Apesar da pressão para mudar, permaneci fiel a mim mesmo.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="INT" style="color:#2878ff">integridade</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> é a coerência entre o que se diz, o que se faz e quem se é. Tem menos a ver com adotar a honestidade como regra e mais com o desconforto de ser duas pessoas diferentes dependendo das circunstâncias — algo que você sente com mais intensidade do que a maioria.</p>
+<p>Na prática, isso torna você previsível no bom sentido. As pessoas sabem o que esperar, podem confiar em você e sabem que sua palavra tem peso, fazendo de você uma referência que outros podem seguir.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> é rígida e pode, silenciosamente, tornar-se orgulhosa demais de si mesma. Sem equilíbrio, <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> pode colocar a própria satisfação acima de qualquer outra coisa, desde que consiga dizer a si mesma que aquilo faz parte de sua identidade. Ser capaz de dizer sempre a verdade raramente exige ferir quem precisa ouvi-la.</p>
+<p>Também pode virar uma maneira de nunca precisar mudar. “Eu sou assim” é um muro muito conveniente para construir e se esconder atrás — e difícil de derrubar.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="JUS" style="color:#ffff00">justiça</span></h3>
+<div class="s-confuse">
+<p><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> e <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> têm muito em comum: ambas possuem uma forte bússola moral, são difíceis de dissuadir e constroem estruturas de regras.<br/>A principal diferença é para quem essas regras apontam: <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">Integridade</span> as aplica primeiro a si mesma, com pouca preocupação em impor isso aos outros; <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">Justiça</span> exige que todos sigam os mesmos padrões.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#003cff; --accent:#2878ff; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="DET">
+<h4 style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></h4>
+<p>A pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> com <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> como virtude secundária costuma ter descoberto quem queria se tornar e nunca ter parado de perseguir esse ideal. Ela imagina a melhor versão de si mesma e se recusa a abandonar o caminho que leva até lá, evitando atalhos.</p>
+<p>Claro, uma vontade tão forte também tem fraquezas. A pessoa pode acabar confundindo sucesso — muitas vezes financeiro — ou popularidade com ser a melhor versão de si mesma, entrando em padrões difíceis de romper.</p>
+</div>
+<div class="pair-row s-pair" data-with="BRV">
+<h4 style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></h4>
+<p>Tão firmemente ancorada em seus princípios, a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> com <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> como virtude secundária fará de tudo para provar quem é: chamá-la de desonesta ou duvidar de seus sentimentos é praticamente pedir para despertar sua raiva.</p>
+<p>Essa bússola interna também pode ajudar a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> a direcionar seus esforços para algo que realmente valha a pena defender.</p>
+</div>
+<div class="pair-row s-pair" data-with="JUS">
+<h4 style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></h4>
+<p>A dupla de ouro: <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span> e <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span>. A primeira constrói estruturas e regras para fora; a segunda, para dentro. A pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> possui um código moral forte e grande necessidade de garantir que esse código seja respeitado por si mesma e pelos outros, independentemente da situação.</p>
+<p>Essas pessoas são honestas, diretas e prontas para fazer o que consideram certo. Infelizmente, tudo tem um preço: as duas virtudes têm tanta força de vontade que podem se tornar rígidas demais e até incapazes de admitir um erro.</p>
+</div>
+<div class="pair-row s-pair" data-with="KND">
+<h4 style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></h4>
+<p>Graças ao desejo de <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> de ajudar quem precisa, a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> está sempre pronta para ajudar, mas consegue direcionar esse impulso a causas em que acredita especialmente. É comum que pessoas assim lutem por causas sociais e se preocupem com o que é bom para a sociedade, não apenas para indivíduos.</p>
+<p>Por outro lado, a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> pode se orgulhar demais da própria <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">Bondade</span>, a ponto de se sentir superior às pessoas que ajuda ou de contar boas ações para cobrá-las depois quando for conveniente.</p>
+</div>
+<div class="pair-row s-pair" data-with="PAT">
+<h4 style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></h4>
+<p>Graças à disposição de <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> para esperar até a hora certa, a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> consegue passar muito tempo pensando em quem quer se tornar e em como chegar lá, planejando o próximo passo sem trair os próprios ideais e procurando o melhor caminho.<br/>Ela permanece fiel a si mesma, calma e honesta — qualidades que nem sempre são fáceis de encontrar.</p>
+<p>Pelos mesmos motivos, a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> pode acabar estagnada diante de escolhas que desafiem sua moral de uma forma que não consiga aceitar ou, pior, caso perca de vista quem é ao longo do caminho.</p>
+</div>
+<div class="pair-row s-pair" data-with="PER">
+<h4 style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></h4>
+<p>Graças ao impulso firme de <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> para continuar, por mais difícil que tudo fique, combinado ao desejo de <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span> de permanecer fiel a si mesma independentemente das circunstâncias, a pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> trabalha em direção aos próprios objetivos sem trair seus ideais. Correta, confiável e obstinada, tenta fazer o que acredita ser certo mesmo quando isso exige um desvio.</p>
+<p>Claro, ninguém é perfeito. A pessoa <span class="sw" data-form="custom" data-orig="íntegra" data-soul="INT" style="color:#2878ff">íntegra</span> pode se tornar autoritária e tentar obrigar os outros a fazer o que acredita ser correto apenas para garantir que tudo aconteça da maneira que considera certa.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">ancorada em uma versão de si mesma que você não está disposto a renegociar. Seus princípios mais íntimos não se movem, e todo o resto é construído sobre eles.</p>
+</article>
+<article class="soul-entry" data-code="PER" data-confuse="DET" data-hex="#d535d9" data-label="ROXA" data-name="PERSEVERANÇA">
+<div class="box tinted" style="border-color:#d535d9; --accent:#d535d9">
+<div style="text-align:center">
+<div class="panel-heart hovering" style="color:#d535d9; filter:drop-shadow(0 0 12px #d535d9)"></div>
+<div class="results-trait" style="color:#d535d9"><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span></div>
+<div class="results-color">ALMA ROXA  ·  #D535D9</div>
+<p class="results-tag s-tag" data-plain="Mesmo com todas as chances contra mim, continuei avançando.">Mesmo com todas as chances contra mim, continuei avançando.</p>
+</div>
+<div class="sections">
+<h3>O QUE É <span class="sw" data-form="lower" data-soul="PER" style="color:#d535d9">perseverança</span>?</h3>
+<div class="s-what">
+<p><span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">Perseverança</span> é estar disposto a se dobrar, mas não a quebrar. É o impulso de continuar avançando mesmo quando o destino parece inalcançável e de aceitar a dor que pode vir junto com esse caminho.</p>
+<p>O exemplo mais famoso de <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">Perseverança</span> é a fábula da Tartaruga e da Lebre: enquanto a lebre superestimou o próprio talento e descansou sobre sua vantagem, a tartaruga não deixou que a enorme desvantagem a desanimasse. No fim, venceu quem perseverou.</p>
+</div>
+</div>
+<div class="sections">
+<h3>A SOMBRA DA PRÓPRIA ALMA</h3>
+<div class="s-shadow">
+<p>Uma <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">Perseverança</span> em desequilíbrio costuma se recusar a deixar as coisas terminarem. Pode se tornar fechada e insistente, machucando todos os envolvidos no processo: pessoas <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> são especialmente vulneráveis à falácia do custo afundado.</p>
+<p>Também pode acumular ressentimento silencioso contra aqueles por quem vem suportando tanto, porque uma <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">Perseverança</span> em desequilíbrio muitas vezes guarda tudo até ser tarde demais.</p>
+</div>
+</div>
+<div class="sections">
+<h3>FREQUENTEMENTE CONFUNDIDA COM <span class="sw" data-form="lower" data-soul="DET" style="color:#ff2828">determinação</span></h3>
+<div class="s-confuse">
+<p><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> e <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> são frequentemente confundidas, mas a diferença está na direção para a qual a energia aponta.<br/><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> rejeita todos os finais exceto aquele que escolheu; <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> procura caminhos diferentes para alcançar ao menos um dos resultados que desejava.</p>
+<p>Isso não significa, claro, que uma não possa aprender com a outra. Por se parecerem tanto no comportamento, a pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span> e a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> costumam se achar fascinantes: a primeira admira a resistência e a capacidade de planejamento da segunda, enquanto a segunda admira o desejo de sucesso da pessoa <span class="sw" data-form="custom" data-orig="determinada" data-soul="DET" style="color:#ff2828">determinada</span>.</p>
+</div>
+</div>
+</div>
+<div class="box tinted" style="border-color:#d535d9; --accent:#d535d9; margin-top:33px">
+<div class="sections" style="border:0; margin-top:0; padding-top:0">
+<h3>COMO <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> SE COMBINA COM OUTRAS VIRTUDES</h3>
+<div class="pair-row s-pair" data-with="DET">
+<h4 style="color:#ff2828"><span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span></h4>
+<p>A dupla de ouro: <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> e <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span>. Estrategistas por natureza, essas pessoas formam uma força quase imparável. Quando decidem alcançar alguma coisa, é muito difícil impedi-las.<br/>Elas costumam escolher cedo seus caminhos e carreiras, recusando-se a abandonar o sonho que escolheram ou a aceitar qualquer outra coisa.</p>
+<p>Infelizmente, isso também tem fraquezas. Se já é difícil mudar a opinião de uma pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span>, ter <span class="sw" data-form="name" data-soul="DET" style="color:#ff2828">DETERMINAÇÃO</span> como virtude secundária pode transformar facilmente uma força imparável em um objeto imóvel.</p>
+</div>
+<div class="pair-row s-pair" data-with="BRV">
+<h4 style="color:#fca600"><span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span></h4>
+<p>A pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> com <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> como virtude secundária é do tipo que começa alguma coisa e vai até o fim.<br/>Por mais difícil que o caminho fique, <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> ajuda a continuar quando <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> sozinha não bastaria, enquanto <span class="sw" data-form="name" data-soul="BRV" style="color:#fca600">BRAVURA</span> ajuda a se mover quando até a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> estaria com medo demais.</p>
+<p>Como em qualquer coisa, convicção em excesso pode levar a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> a situações difíceis, inclusive algumas em que enfrentar o medo só faria o problema ficar ainda pior.</p>
+</div>
+<div class="pair-row s-pair" data-with="JUS">
+<h4 style="color:#ffff00"><span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span></h4>
+<p>Por causa da forte bússola moral de <span class="sw" data-form="name" data-soul="JUS" style="color:#ffff00">JUSTIÇA</span>, a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> fará questão de ver uma injustiça corrigida, não importa quanto tempo isso leve: é obstinada e difícil de fazer desistir.</p>
+<p>Claro, isso tem um preço: a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> pode se tornar vingativa com facilidade e guardar rancor quando sente que sua bússola moral foi desrespeitada.</p>
+</div>
+<div class="pair-row s-pair" data-with="KND">
+<h4 style="color:#00c000"><span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span></h4>
+<p>Graças ao impulso de <span class="sw" data-form="name" data-soul="KND" style="color:#00c000">BONDADE</span> de ajudar quem precisa, a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> fará questão de concluir qualquer tarefa assumida pelo bem de outra pessoa.</p>
+<p>Embora isso possa ser admirável, a tendência de fazer tudo pelos outros mais do que por si mesma pode prejudicar a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> no longo prazo.</p>
+</div>
+<div class="pair-row s-pair" data-with="PAT">
+<h4 style="color:#42fcff"><span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span></h4>
+<p>Uma dupla muito forte: <span class="sw" data-form="name" data-soul="PAT" style="color:#42fcff">PACIÊNCIA</span> e <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> caminham juntas quando o assunto é não ceder. A pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> é excelente em planejamento: sabe esperar a oportunidade surgir antes de agir, mas nunca para completamente.</p>
+<p>Por outro lado, essa combinação pode tornar a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> perfeccionista, fazendo com que leve tempo demais para cumprir as coisas segundo os próprios padrões de qualidade e dê pouca atenção a prazos.</p>
+</div>
+<div class="pair-row s-pair" data-with="INT">
+<h4 style="color:#2878ff"><span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span></h4>
+<p>Graças ao desejo de <span class="sw" data-form="name" data-soul="INT" style="color:#2878ff">INTEGRIDADE</span> de permanecer fiel a si mesma independentemente das circunstâncias, combinado ao impulso firme de <span class="sw" data-form="name" data-soul="PER" style="color:#d535d9">PERSEVERANÇA</span> para continuar, por mais difícil que tudo fique, a pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> trabalha em direção aos próprios objetivos sem trair seus ideais. Correta, confiável e obstinada, tenta fazer o que acredita ser certo mesmo quando isso exige um desvio.</p>
+<p>Claro, ninguém é perfeito. A pessoa <span class="sw" data-form="custom" data-orig="perseverante" data-soul="PER" style="color:#d535d9">perseverante</span> pode se tornar autoritária e tentar obrigar os outros a fazer o que acredita ser correto apenas para garantir que tudo aconteça da maneira que considera certa.</p>
+</div>
+</div>
+</div>
+<p class="s-second" hidden="">feita para durar. Não importa o que você decida fazer, é seguro dizer que dará o melhor de si para chegar até lá.</p>
+</article>
+</div>
+<div style="text-align:center; margin:34px 0 10px;">
+<button class="button small" id="souls-back">VOLTAR</button>
+</div>
+</section>
+<section class="screen" id="error-screen">
+<div class="box">
+<h2>HÁ UM ERRO NOS ARQUIVOS DO QUIZ</h2>
+<p style="margin-bottom:27px; color:#ddd;">O quiz não pôde ser carregado. Verifique se <strong>questions.js</strong>, <strong>intro.js</strong> e <strong>app.js</strong> estão disponíveis no mesmo diretório do site.</p>
+<ul id="error-list"></ul>
+</div>
+</section>
+</div>
+
+<audio id="sfx-flowery" preload="none"></audio>
+<audio id="bgm" loop="" preload="auto" src="AUDIO_ANOTHERHIM.ogg"></audio>
+<audio id="sfx-move" preload="none"></audio>
+<audio id="sfx-confirm" preload="none"></audio>
+<audio id="sfx-sans" preload="auto"></audio>
+<audio id="sfx-text" preload="none"></audio>
+<audio id="alt-track" loop="" preload="none"></audio>
+<audio id="alt-cue" preload="none"></audio>
+<section aria-hidden="true" id="room-between">
+<div id="room-between-art"></div>
+<div aria-label="" id="room-between-hitbox" role="button" tabindex="-1"></div>
+<div id="deltarune-text-box">
+<span class="corner-flourish corner-flourish-tl"></span><span class="corner-flourish corner-flourish-tr"></span>
+<span class="corner-flourish corner-flourish-bl"></span><span class="corner-flourish corner-flourish-br"></span>
+<p id="him-dialogue"></p>
+</div>
+</section>
+<div aria-hidden="true" id="share-overlay">
+<div id="share-card">
+<canvas height="1150" id="share-image-card" width="920"></canvas>
+<div id="share-row">
+<button class="button small" id="share-save">SALVAR IMAGEM</button>
+<button class="button small" id="share-native" style="display:none">COMPARTILHAR</button>
+<button class="button small" id="share-copy">COPIAR TEXTO</button>
+<button class="button small ghost" id="share-close">FECHAR</button>
+</div>
+<p id="share-note"></p>
+</div>
+</div>
+
+
+<div id="room-between-veil"></div>
+<div aria-hidden="true" id="gaster-blackout"></div>
+<audio id="sfx-appear" preload="none"></audio>
+<audio id="drone" loop="" preload="none"></audio>
+<div id="audio-controller">
+<button aria-controls="audio-control-body" aria-expanded="false" class="button small ghost" id="audio-toggle">CONFIG</button>
+<div hidden="" id="audio-control-body">
+<label class="volume"><span>MÚSICA</span><input aria-label="Volume da música" id="vol-music" max="100" min="0" step="5" type="range"/></label>
+<label class="volume"><span>SOM</span><input aria-label="Volume dos efeitos" id="vol-sfx" max="100" min="0" step="5" type="range"/></label>
+<div class="volume"><span>FUNDO</span><button aria-checked="true" aria-label="Vídeo de fundo" class="switch" id="opt-background" role="switch" type="button"><span class="switch-knob"></span><span class="switch-label switch-off">NÃO</span><span class="switch-label switch-on">SIM</span></button></div>
+</div>
+</div>
+<script>(() => {
+  const root = document.createElement('div');
+  root.hidden = true;
+  root.style.cssText = 'display:none!important';
+  const make = (tag, id) => { const e = document.createElement(tag); e.id = id; return e; };
+
+  const footer = make('p', 'cre'+'dits');
+  footer.append(make('a', 'cre'+'dits-link'), make('a', 'mail-link'));
+
+  const infoOverlay = make('div', 'cre'+'dits-overlay');
+  const infoCard = make('div', 'cre'+'dits-card');
+  infoCard.append(make('button', 'cre'+'dits-close'));
+  infoOverlay.append(infoCard);
+
+  const contactOverlay = make('div', 'contact-overlay');
+  const contactCard = make('div', 'contact-card');
+  contactCard.append(make('button', 'contact-close'));
+  contactOverlay.append(contactCard);
+
+  root.append(footer, infoOverlay, contactOverlay);
+  document.body.appendChild(root);
+})();</script><script src="questions.js"></script>
+<script src="intro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
